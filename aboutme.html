@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/CSS/styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+    <!-- <link rel="stylesheet" href="bootstrap-5.3.7-dist/css/bootstrap.min.css"> -->
+    <!-- CDN version -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Fira+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4fc3f7;
+            --accent: #0078d4;
+            --bg-dark: #181c24;
+            --bg-card: #232b39;
+            --bg-card-glass: rgba(35,43,57,0.92);
+            --border: #2d3646;
+            --text-main: #e3e8ee;
+            --text-secondary: #b0b8c1;
+            --shadow: 0 8px 40px rgba(0,0,0,0.35);
+        }
+        body {
+            background: linear-gradient(135deg, #181c24 0%, #232b39 100%);
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+            color: var(--text-main);
+            letter-spacing: 0.01em;
+        }
+        .container {
+            max-width: 720px;
+            margin: 48px auto;
+            padding: 40px 36px;
+            background: var(--bg-card-glass);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(2px);
+            border: 1.5px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -80px; left: -80px;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            opacity: 0.08;
+            z-index: 0;
+        }
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            position: relative;
+            z-index: 1;
+        }
+        .profile img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary);
+            background: var(--bg-card);
+            box-shadow: 0 2px 16px rgba(79,195,247,0.12);
+            transition: transform 0.2s;
+        }
+        .profile img:hover {
+            transform: scale(1.05) rotate(-2deg);
+            box-shadow: 0 4px 32px rgba(79,195,247,0.18);
+        }
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--text-main);
+            letter-spacing: 0.02em;
+        }
+        h2 {
+            margin: 0;
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 500;
+            font-family: 'Fira Mono', monospace;
+        }
+        hr {
+            margin: 36px 0 28px 0;
+            border: none;
+            border-top: 2px solid var(--border);
+        }
+        p {
+            font-size: 1.13rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+        h3 {
+            color: var(--primary);
+            margin-bottom: 14px;
+            font-size: 1.15rem;
+            letter-spacing: 0.03em;
+        }
+        ul.skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        ul.skills li {
+            background: linear-gradient(90deg, #232b39 60%, #1a202b 100%);
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            border: 1.5px solid var(--border);
+            font-family: 'Fira Mono', monospace;
+            font-size: 1rem;
+            box-shadow: 0 2px 8px rgba(0,120,212,0.07);
+            transition: background 0.2s, color 0.2s, border 0.2s;
+            cursor: pointer;
+        }
+        ul.skills li:hover {
+            background: linear-gradient(90deg, var(--accent) 60%, var(--primary) 100%);
+            color: #fff;
+            border: 1.5px solid var(--primary);
+        }
+        .contact-btn {
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(90deg, var(--accent) 60%, var(--primary) 100%);
+            padding: 14px 34px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.08rem;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+            box-shadow: 0 2px 12px rgba(0,120,212,0.18);
+            display: inline-block;
+            margin-top: 10px;
+            letter-spacing: 0.04em;
+        }
+        .contact-btn:hover {
+            background: linear-gradient(90deg, #005fa3 60%, #009be5 100%);
+            box-shadow: 0 6px 24px rgba(0,120,212,0.28);
+            transform: translateY(-2px) scale(1.03);
+        }
+        .socials {
+            margin-top: 28px;
+            display: flex;
+            gap: 18px;
+        }
+        .socials a {
+            color: var(--primary);
+            background: #232b39;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            border: 1.5px solid var(--border);
+            transition: background 0.2s, color 0.2s, border 0.2s;
+        }
+        .socials a:hover {
+            background: var(--primary);
+            color: #232b39;
+            border: 1.5px solid var(--primary);
+        }
+        @media (max-width: 700px) {
+            .container { padding: 18px 6vw; }
+            .profile { flex-direction: column; align-items: flex-start; gap: 18px; }
+            .profile img { width: 90px; height: 90px; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 8px 2vw; }
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1rem; }
+            ul.skills li { font-size: 0.95rem; padding: 8px 12px; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="profile">
+            <img src="https://avatars.githubusercontent.com/u/9919?s=200&v=4" alt="Profile Photo">
+            <div>
+                <h1>Kiven Cantila</h1>
+                <h2>Full Stack Web Developer</h2>
+                <div class="socials">
+                    <a href="https://github.com/" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                    <!-- <a href="https://linkedin.com/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a> -->
+                    <a href="https://twitter.com/" target="_blank" title="Twitter"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <p>
+            Hi! I'm Kiven, a passionate Full Stack Web Developer with 5+ years of experience building robust, scalable, and user-friendly web applications. I specialize in JavaScript, TypeScript, React, Node.js, and cloud platforms like Azure and AWS. My expertise spans both frontend and backend development, API design, and DevOps.
+        </p>
+        <p>
+            I love transforming ideas into digital solutions, collaborating with teams, and continuously learning new technologies. When I'm not coding, you'll find me exploring open-source projects, writing tech blogs, or hiking outdoors.
+        </p>
+        <div style="margin-top: 36px;">
+            <h3>Skills</h3>
+            <ul class="skills">
+                <li>JavaScript / TypeScript</li>
+                <li>React / Next.js</li>
+                <li>Node.js / Express</li>
+                <li>Azure / AWS</li>
+                <li>MongoDB / SQL</li>
+                <li>Docker / CI/CD</li>
+            </ul>
+        </div>
+        <div style="margin-top: 36px;">
+            <a href="mailto:kiven.cantila@email.com" class="contact-btn">Contact Me</a>
+        </div>
+    </div>
+    <script src="bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>
